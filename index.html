@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offlinewise | Warnings that work without a network</title>
+<meta name="description" content="Offlinewise builds software that passes warnings directly from phone to phone when there is no signal or internet.">
+<link rel="canonical" href="https://offlinewise.com/">
+<meta property="og:title" content="Offlinewise">
+<meta property="og:description" content="Warnings that reach people when the network can't.">
+<meta property="og:url" content="https://offlinewise.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22230%2060%20540%20540%22%3E%3Cpath%20d%3D%22M555.16%20108.77C581.83%20115.42%20607.08%20126.84%20629.69%20142.48C652.29%20158.11%20671.89%20177.71%20687.52%20200.31C703.16%20222.92%20714.58%20248.17%20721.23%20274.84%22%20fill%3D%22none%22%20stroke%3D%22%2314213D%22%20stroke-width%3D%2276%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M721.23%20385.16C714.58%20411.83%20703.16%20437.08%20687.52%20459.69C671.89%20482.29%20652.29%20501.89%20629.69%20517.52C607.08%20533.16%20581.83%20544.58%20555.16%20551.23%22%20fill%3D%22none%22%20stroke%3D%22%2314213D%22%20stroke-width%3D%2276%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M444.84%20551.23C418.17%20544.58%20392.92%20533.16%20370.31%20517.52C347.71%20501.89%20328.11%20482.29%20312.48%20459.69C296.84%20437.08%20285.42%20411.83%20278.77%20385.16%22%20fill%3D%22none%22%20stroke%3D%22%23F47A1F%22%20stroke-width%3D%2276%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M278.77%20274.84C285.42%20248.17%20296.84%20222.92%20312.48%20200.31C328.11%20177.71%20347.71%20158.11%20370.31%20142.48C392.92%20126.84%20418.17%20115.42%20444.84%20108.77%22%20fill%3D%22none%22%20stroke%3D%22%2314213D%22%20stroke-width%3D%2276%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css">
+<style>
+:root{--navy:#14213D;--orange:#F47A1F;--mute:#4d5870;--line:#dfe3ea;--soft:#f4f6f9}
+*{box-sizing:border-box;margin:0}
+body{font:400 1.125rem/1.6 "Figtree Variable",Figtree,system-ui,sans-serif;color:var(--navy);background:#fff}
+.wrap{max-width:1080px;margin:auto;padding:0 24px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
+.logo svg{width:92px;height:auto;display:block}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+h1{font-size:clamp(2.3rem,5.4vw,3.7rem);line-height:1.08;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2;letter-spacing:-.015em;font-weight:700;margin-bottom:16px;text-wrap:balance}
+h3{font-size:1.15rem;margin-bottom:4px}
+p{max-width:60ch}.mute{color:var(--mute)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:48px;padding-bottom:88px}
+.hero p{font-size:1.25rem;margin:24px 0 32px;color:var(--mute)}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font:600 1.05rem/1 inherit;font-family:inherit;padding:17px 26px;border-radius:99px;border:0;cursor:pointer}
+.btn:hover{background:#22345c}
+figure{background:var(--soft);border-radius:28px;padding:20px 20px 24px;text-align:center}
+figure svg{width:100%;height:auto;display:block}
+#say{min-height:3.2em;margin:4px auto 14px;font-size:1rem;color:var(--navy)}
+#go{background:#fff;color:var(--navy);border:2px solid var(--navy);padding:12px 22px;font-size:1rem}
+#go:hover{background:var(--navy);color:#fff}#go:disabled{opacity:.45;cursor:default;background:#fff;color:var(--navy)}
+.ph .b{fill:#fff;stroke:var(--navy);stroke-width:5;transition:fill .4s,stroke .4s}
+.ph .m{opacity:0;transition:opacity .4s}
+.ph.on .b{fill:var(--orange);stroke:var(--orange)}.ph.on .m{opacity:1}
+#late{transform:translateX(90px);opacity:0;transition:transform .9s ease-out,opacity .6s}
+#late.in{transform:none;opacity:1}
+.ln{stroke:var(--orange);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s ease-in-out;opacity:0}
+.ln.on{stroke-dashoffset:0;opacity:1}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1.6fr;gap:56px}
+.list>div{padding:18px 0;border-bottom:1px solid var(--line)}.list>div:first-child{padding-top:0}.list>div:last-child{border:0}
+.end{background:var(--navy);color:#fff;border:0}.end p{margin-bottom:28px;color:#cdd4e2}
+.end .btn{background:var(--orange);color:var(--navy)}.end .btn:hover{background:#ff9140}
+footer{padding:28px 0;font-size:1rem;color:var(--mute)}
+@media(max-width:800px){.hero,.two{grid-template-columns:1fr;gap:32px}.hero{padding-top:24px;padding-bottom:56px}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/" aria-label="Offlinewise home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="100 60 800 740" aria-hidden="true"><path d="M555.16 108.77C581.83 115.42 607.08 126.84 629.69 142.48C652.29 158.11 671.89 177.71 687.52 200.31C703.16 222.92 714.58 248.17 721.23 274.84" fill="none" stroke="#14213D" stroke-width="76" stroke-linecap="round"/><path d="M721.23 385.16C714.58 411.83 703.16 437.08 687.52 459.69C671.89 482.29 652.29 501.89 629.69 517.52C607.08 533.16 581.83 544.58 555.16 551.23" fill="none" stroke="#14213D" stroke-width="76" stroke-linecap="round"/><path d="M444.84 551.23C418.17 544.58 392.92 533.16 370.31 517.52C347.71 501.89 328.11 482.29 312.48 459.69C296.84 437.08 285.42 411.83 278.77 385.16" fill="none" stroke="#F47A1F" stroke-width="76" stroke-linecap="round"/><path d="M278.77 274.84C285.42 248.17 296.84 222.92 312.48 200.31C328.11 177.71 347.71 158.11 370.31 142.48C392.92 126.84 418.17 115.42 444.84 108.77" fill="none" stroke="#14213D" stroke-width="76" stroke-linecap="round"/><path d="M159.57 781.84Q148.07 781.84 139.1 776.7Q130.12 771.56 125.06 762.51Q120 753.47 120 741.65Q120 729.84 124.98 720.8Q129.97 711.75 138.87 706.61Q147.76 701.47 159.27 701.47Q170.77 701.47 179.66 706.61Q188.56 711.75 193.55 720.8Q198.53 729.84 198.53 741.65Q198.53 753.47 193.62 762.51Q188.71 771.56 179.82 776.7Q170.92 781.84 159.57 781.84ZM159.57 766.04Q165.86 766.04 170.77 762.9Q175.68 759.75 178.44 754.31Q181.2 748.86 181.2 741.65Q181.2 734.45 178.36 729Q175.52 723.56 170.62 720.41Q165.71 717.27 159.27 717.27Q152.82 717.27 147.92 720.34Q143.01 723.4 140.25 728.92Q137.49 734.45 137.49 741.65Q137.49 748.86 140.32 754.31Q143.16 759.75 148.15 762.9Q153.13 766.04 159.57 766.04ZM221.08 780V717.42H207.89V703.31H221.08V695.18Q221.08 683.06 227.14 676.54Q233.19 670.03 245.47 670.03Q249.45 670.03 253.98 671.33Q258.5 672.63 262.64 674.78L256.36 687.51Q253.44 686.13 251.22 685.52Q248.99 684.9 247.31 684.9Q242.7 684.9 240.48 687.9Q238.26 690.89 238.26 697.63V703.31H258.35V717.42H238.26V780ZM279.98 780V717.42H266.79V703.31H279.98V695.18Q279.98 683.06 286.03 676.54Q292.09 670.03 304.36 670.03Q308.35 670.03 312.88 671.33Q317.4 672.63 321.54 674.78L315.25 687.51Q312.34 686.13 310.12 685.52Q307.89 684.9 306.2 684.9Q301.6 684.9 299.38 687.9Q297.15 690.89 297.15 697.63V703.31H317.25V717.42H297.15V780ZM331.2 780V672.63H348.38V780ZM368.48 780V703.31H385.5V780ZM377.07 688.74Q372.92 688.74 369.93 685.75Q366.94 682.76 366.94 678.62Q366.94 674.47 369.93 671.56Q372.92 668.65 377.07 668.65Q381.21 668.65 384.2 671.56Q387.19 674.47 387.19 678.62Q387.19 682.76 384.2 685.75Q381.21 688.74 377.07 688.74ZM405.75 780V703.31H421.85L422.62 714.2Q426.3 708.06 432.21 704.77Q438.11 701.47 445.78 701.47Q454.98 701.47 461.5 705.15Q468.02 708.83 471.47 716.58Q474.92 724.32 474.92 736.75V780H457.74V740.73Q457.74 731.53 455.67 726.55Q453.6 721.56 449.84 719.57Q446.09 717.57 441.03 717.57Q432.44 717.42 427.68 723.25Q422.93 729.08 422.93 739.97V780ZM526.46 781.84Q515.26 781.84 506.6 776.7Q497.93 771.56 492.94 762.51Q487.96 753.47 487.96 741.65Q487.96 729.84 493.02 720.8Q498.08 711.75 506.9 706.61Q515.72 701.47 527.07 701.47Q537.35 701.47 545.63 706.76Q553.91 712.05 558.74 722.02Q563.58 731.99 563.58 745.8H505.75Q506.52 755.46 512.88 760.98Q519.25 766.5 527.99 766.5Q535.05 766.5 539.65 763.36Q544.25 760.21 546.86 755.15L562.04 761.59Q558.82 767.73 553.84 772.33Q548.85 776.93 542.03 779.39Q535.2 781.84 526.46 781.84ZM506.83 732.61H545.02Q544.56 727.08 541.8 723.48Q539.04 719.87 535.05 718.03Q531.06 716.19 526.61 716.19Q522.32 716.19 517.95 717.96Q513.57 719.72 510.51 723.4Q507.44 727.08 506.83 732.61ZM591.95 780 565.88 703.31H583.21L600.85 756.69L618.49 703.31H635.36L652.84 755.92L670.48 703.31H687.81L661.74 780H644.71L626.92 724.94L608.98 780ZM699.93 780V703.31H716.96V780ZM708.52 688.74Q704.38 688.74 701.39 685.75Q698.4 682.76 698.4 678.62Q698.4 674.47 701.39 671.56Q704.38 668.65 708.52 668.65Q712.66 668.65 715.65 671.56Q718.64 674.47 718.64 678.62Q718.64 682.76 715.65 685.75Q712.66 688.74 708.52 688.74ZM765.12 781.84Q757.45 781.84 751.01 779.54Q744.57 777.24 739.96 773.02Q735.36 768.8 732.91 763.13L747.79 756.53Q750.09 760.83 754.61 763.74Q759.14 766.66 764.66 766.66Q770.64 766.66 774.24 764.59Q777.85 762.51 777.85 758.83Q777.85 755.31 775.09 753.39Q772.33 751.47 767.27 750.24L760.06 748.25Q749.17 745.49 743.03 739.43Q736.9 733.37 736.9 725.55Q736.9 714.05 744.34 707.76Q751.77 701.47 765.73 701.47Q772.79 701.47 778.69 703.54Q784.6 705.61 788.89 709.37Q793.19 713.13 794.87 718.19L780.61 724.63Q779.08 720.8 774.78 718.72Q770.49 716.65 765.27 716.65Q760.06 716.65 757.14 718.88Q754.23 721.1 754.23 725.09Q754.23 727.39 756.84 729.31Q759.44 731.23 764.35 732.45L773.4 734.6Q780.92 736.44 785.67 740.35Q790.43 744.26 792.73 749.09Q795.03 753.93 795.03 758.83Q795.03 765.74 791.12 770.95Q787.2 776.17 780.46 779Q773.71 781.84 765.12 781.84ZM842.88 781.84Q831.69 781.84 823.02 776.7Q814.35 771.56 809.37 762.51Q804.38 753.47 804.38 741.65Q804.38 729.84 809.45 720.8Q814.51 711.75 823.33 706.61Q832.15 701.47 843.5 701.47Q853.77 701.47 862.05 706.76Q870.34 712.05 875.17 722.02Q880 731.99 880 745.8H822.18Q822.94 755.46 829.31 760.98Q835.67 766.5 844.42 766.5Q851.47 766.5 856.07 763.36Q860.67 760.21 863.28 755.15L878.47 761.59Q875.25 767.73 870.26 772.33Q865.28 776.93 858.45 779.39Q851.62 781.84 842.88 781.84ZM823.25 732.61H861.44Q860.98 727.08 858.22 723.48Q855.46 719.87 851.47 718.03Q847.48 716.19 843.04 716.19Q838.74 716.19 834.37 717.96Q830 719.72 826.93 723.4Q823.86 727.08 823.25 732.61Z" fill="#14213D"/></svg></a><a href="mailto:hello@offlinewise.com">Get in touch</a></div></header>
+<main>
+<div class="wrap hero">
+<div><h1>Warnings that reach people when the network can't.</h1>
+<p>Offlinewise builds software that passes warnings directly from phone to phone, with no signal or internet needed.</p>
+<a class="btn" href="mailto:hello@offlinewise.com">Email hello@offlinewise.com</a></div>
+<figure>
+<svg viewBox="0 0 460 300" role="img" aria-label="Illustration of a warning passing between nearby phones">
+<path class="ln" pathLength="1" d="M112 150 L196 84"/><path class="ln" pathLength="1" d="M112 150 L196 222"/><path class="ln" id="l3" pathLength="1" d="M256 84 L344 138"/>
+<g class="ph" transform="translate(54 102)"><rect class="b" width="54" height="96" rx="11"/><path class="m" d="M27 30v22M27 65v1" stroke="#14213D" stroke-width="8" stroke-linecap="round"/></g>
+<g class="ph" transform="translate(200 34)"><rect class="b" width="54" height="96" rx="11"/><path class="m" d="M27 30v22M27 65v1" stroke="#14213D" stroke-width="8" stroke-linecap="round"/></g>
+<g class="ph" transform="translate(200 174)"><rect class="b" width="54" height="96" rx="11"/><path class="m" d="M27 30v22M27 65v1" stroke="#14213D" stroke-width="8" stroke-linecap="round"/></g>
+<g id="late"><g class="ph" transform="translate(348 102)"><rect class="b" width="54" height="96" rx="11"/><path class="m" d="M27 30v22M27 65v1" stroke="#14213D" stroke-width="8" stroke-linecap="round"/></g></g>
+</svg>
+<p id="say" aria-live="polite">Three phones, no signal. Send a warning to see what happens.</p>
+<button class="btn" id="go" type="button">Send a warning</button>
+</figure>
+</div>
+<section><div class="wrap two"><h2>How it works</h2><div class="list">
+<div><h3>Someone raises a warning</h3><p class="mute">It starts on one phone, even when that phone is completely offline.</p></div>
+<div><h3>Nearby phones receive it directly</h3><p class="mute">The warning goes from phone to phone, so it doesn't depend on a mast, a router or a server.</p></div>
+<div><h3>Latecomers catch up</h3><p class="mute">A phone that joins later still picks up the warnings it missed.</p></div>
+</div></div></section>
+<section><div class="wrap two"><h2>Where it could help</h2><div class="list">
+<div><h3>People working alone</h3><p class="mute">Remote sites and buildings where signal drops out.</p></div>
+<div><h3>Underground and indoors</h3><p class="mute">Tunnels, stations and basements that coverage doesn't reach.</p></div>
+<div><h3>Floods, landslides and storms</h3><p class="mute">Times when the network fails just as people need it most.</p></div>
+</div></div></section>
+<section><div class="wrap two"><h2>Who's behind it</h2><div>
+<p>Offlinewise was founded by Dr Priyanthi Dassanayake, an Android engineer with more than ten years' commercial experience. It grew out of her PhD research at the University of Leicester on intelligent systems that keep working on the device itself.</p>
+<!-- DEMO VIDEO: when it's ready, paste the YouTube embed code here -->
+</div></div></section>
+<section class="end"><div class="wrap"><h2>Does your work go where the signal doesn't?</h2>
+<p>We have a working demo and are looking for the first organisations to try it with. Tell us where you lose signal, and what people need to know when you do.</p>
+<a class="btn" href="mailto:hello@offlinewise.com">Email hello@offlinewise.com</a></div></section>
+</main>
+<footer><div class="wrap">© 2027 Offlinewise, Derby, UK</div></footer>
+<script>
+const P=document.querySelectorAll('.ph'),L=document.querySelectorAll('.ln'),late=document.getElementById('late'),say=document.getElementById('say'),go=document.getElementById('go');
+const wait=t=>new Promise(r=>setTimeout(r,t)),on=(...e)=>e.forEach(x=>x.classList.add('on'));
+go.onclick=async()=>{go.disabled=true;[...P,...L].forEach(e=>e.classList.remove('on'));late.classList.remove('in');
+await wait(500);on(P[0]);say.textContent='One phone raises a warning.';
+await wait(1300);on(L[0],L[1]);await wait(800);on(P[1],P[2]);say.textContent='Nearby phones receive it directly.';
+await wait(1700);late.classList.add('in');say.textContent='Later, another phone arrives.';
+await wait(1500);on(L[2]);await wait(800);on(P[3]);say.textContent='It picks up the warning it missed.';go.textContent='Play again';go.disabled=false};
+</script>
+</body></html>
